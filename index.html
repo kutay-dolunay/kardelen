@@ -2,174 +2,397 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KARDELEN · Horseshoe Adası'nda bir kış</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KARDELEN Horseshoe yılı</title>
+<meta name="claude:search" content="Horseshoe Adası için 2023, 2024 ve 2025 yıllarının her günü gerçek iklim verisiyle, 54,3° ve dik iki panel üzerinde yapılmış güneş paneli kar ve buz temizleme simülasyonu. Dairesel yıl grafiğinde her gün bir çubuk; bir güne dokununca o günün havası, saatlik üretimi ve karar motorunun neden ısıttığı, titreştirdiği ya da beklediği görünür. Koyu buz mavisi zemin üzerinde aylık kazanç, kümülatif enerji ve batarya grafikleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
 <style>
-:root{--bg:#0f1720;--kart:#18222e;--yazi:#e8eef3;--soluk:#9fb0bf;--mud:#9aa5b1;--esik:#e07a5f;--kar:#2a9d8f;--bekle:#e9c46a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--yazi);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
-h1{font-size:22px;margin:0 0 4px}
-.alt{color:var(--soluk);font-size:14px;margin:0 0 14px}
-.uyari{background:#7a1f1f;color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-weight:600}
-.kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.k{background:var(--kart);border-radius:12px;padding:10px 12px}
-.k span{font-size:12px;color:var(--soluk)}
-.k b{display:block;font-size:22px}
-.k.kar b{color:var(--kar)}
-.k em{display:block;font-style:normal;font-size:12px;color:var(--soluk)}
-.lej{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soluk);margin:8px 2px}
-.lej i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
-canvas{width:100%;height:300px;background:var(--kart);border-radius:12px;display:block}
-.ctrl{display:flex;gap:10px;align-items:center;margin:12px 0}
-button{background:var(--kar);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:16px;font-weight:600;cursor:pointer}
-input[type=range]{flex:1;accent-color:var(--kar)}
-.gun{background:var(--kart);border-radius:12px;padding:12px;min-height:84px}
-.karar{font-weight:700}
-footer{color:var(--soluk);font-size:12px;margin-top:16px}
-.vars{background:var(--kart);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13px;color:var(--soluk)}
-.vars summary{color:var(--yazi);font-weight:600;cursor:pointer}
-.vars ul{margin:8px 0 0;padding-left:18px}
-.vars li{margin:4px 0}
-@media (max-width:520px){.kartlar{grid-template-columns:1fr}.k b{font-size:20px}canvas{height:240px}}
+:root{color-scheme:dark;--bg:#06222e;--bg2:#0a2f3e;--ink:#e9f6fa;--mute:#9cb9c4;--ice:#dff1f7;--acc:#ff2e7e;--heat:#ff7a59;--vib:#4fd1e8;--snow:#a99cff;--dark:#3a5d6b;--line:#1d4555}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:22px 0}
+.fig .num{font-size:clamp(30px,3.6vw,44px);line-height:1;font-weight:700}
+.fig .num.a{color:var(--acc)}
+.fig div:last-child{font-size:14px;color:var(--mute);margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ice);color:var(--bg);border-color:var(--ice)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#wheel{width:100%;display:block;touch-action:manipulation}
+#wheel .sp{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:800px){.day{grid-template-columns:minmax(0,1fr)}}
+.wx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.wx div{border-top:1px solid var(--line);padding-top:6px}
+.wx b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.wx small{color:var(--mute);font-size:13px}
+.dec{font:700 22px "Space Grotesk",sans-serif;margin:6px 0}
+.navd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.navd button{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 16px Inter;cursor:pointer}
+.navd select{font:16px Inter;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+svg text{fill:var(--mute);font:13px Inter,sans-serif}
+.chart{width:100%;display:block}
+.months{display:grid;gap:6px;margin-top:14px}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar{height:16px;position:relative;border-radius:3px;background:#0c3646}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.mhead{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px;color:var(--mute)}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:18px}
+.cfg article{border-top:3px solid var(--ice);padding-top:12px}
+.cfg article.on{border-color:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.row b{font-family:"Space Grotesk",sans-serif}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:72ch}
+a{color:var(--vib)}
+#tip{position:fixed;pointer-events:none;background:var(--ice);color:var(--bg);padding:6px 10px;border-radius:8px;font-size:13px;display:none;z-index:9;max-width:240px}
+.load{color:var(--mute)}
 </style>
 </head>
 <body>
-<main>
-<h1>KARDELEN · Horseshoe Adası'nda bir kış</h1>
-<p class="alt">54,3° eğik panel · NASA POWER günlük verisi · simülasyon</p>
-<div id="uyari"></div>
-<div class="kartlar">
-  <div class="k"><span>Müdahalesiz</span><b id="n_mud"></b><em>yıllık net enerji</em></div>
-  <div class="k"><span>Eşikli ısıtıcı</span><b id="n_esik"></b><em id="t_esik"></em></div>
-  <div class="k kar"><span>KARDELEN</span><b id="n_kar"></b><em id="t_kar"></em></div>
-</div>
-<div class="lej">
-  <span><i style="background:var(--mud)"></i>Müdahalesiz</span>
-  <span><i style="background:var(--esik)"></i>Eşikli ısıtıcı</span>
-  <span><i style="background:var(--kar)"></i>KARDELEN</span>
-  <span><i style="background:rgba(69,123,157,.6);height:10px"></i>Güneşsiz günler</span>
-</div>
-<canvas id="c" aria-label="Üç stratejinin birikimli net enerjisi, gün gün"></canvas>
-<div class="ctrl"><button id="oynat">Oynat</button><input id="g" type="range" min="0" value="0" aria-label="Gün"></div>
-<div class="gun" id="gun"></div>
-<footer>Birikimli net enerji (kWh/m²) = panelin ürettiği enerji eksi temizliğe harcanan enerji. Eğik yüzey ışınımı
-izotropik model ve Erbs yaygın oranıyla; ısıtma maliyeti E = a + b × |T| (F1); karın kendiliğinden gitmesi basit kural (F3; literatürdeki kayma kuralıyla fark %137 yerine %95).
-Sonuçlar simülasyondur, ölçüm değildir.</footer>
-<details class="vars"><summary>Varsayımlar</summary>
-<ul>
-<li>Veri: NASA POWER günlük nokta verisi, Horseshoe Adası (67,83° G, 67,24° B), 1 Nisan 2023-31 Mart 2024.</li>
-<li>Panel: 54,3° eğim (Horseshoe'daki Türk ölçümleriyle aynı geometri), verim 0,20; kar albedosu 0,8.</li>
-<li>Kar: günlük yağış 1 mm'yi geçer ve sıcaklık 0 °C'nin altındaysa panel karla örtülür; örtülü panel üretiminin %90'ını kaybeder.</li>
-<li>Kendiliğinden temizlenme: günün en yüksek sıcaklığı 1 °C'yi ve panele düşen ışınım 1 kWh/m²'yi geçerse kar tamamen gider; ışınım 0,5 kWh/m²'yi geçerse örtünün %30'u kayar.</li>
-<li>Eşikli ısıtıcı: örtü %20'yi geçince her seferinde ısıtır. KARDELEN: önümüzdeki 3 günün beklenen kazancı maliyetin 1,5 katını geçerse temizler.</li>
-<li>Isıtma maliyeti: E = 11 + 3,15 × |T| Wh/m² (ısıl model; -10 °C'de 42,5 Wh/m²). Buz testinde ölçülen enerji modelin altında kaldı (ölçüm 0,21 Wh, testten önceki öngörü 0,27-0,31 Wh; 10 Aralık). Arkası yalıtımsız −16 °C testinde yaklaşık 2,1 katı çıktı (güç kabulüyle); maliyet 2,1 katına çıkınca fark %137'den %132'ye iner.</li>
-</ul>
-</details>
-<p style="margin-top:12px;font-size:13px;color:var(--soluk)">Fizik notu (PDF, 16 sayfa): denklemler, ölçümler ve kaynaklar. <a href="https://drive.google.com/file/d/1l0dwmuzSMGMglZU7CKB8GxO6fNQ8S1_S/view" style="color:var(--yazi)">Drive'da aç</a></p>
-</main>
+<div id="tip"></div>
+
+<section class="band">
+ <div class="wrap hero">
+  <div>
+   <p class="mute">KARDELEN · Horseshoe Adası, 67,8° G · <span id="ylab">2025</span> yılının her günü, gerçek iklim verisiyle</p>
+   <h1 id="title">Aynı donanım, daha çok enerji: KARDELEN yalnızca kârlıyken temizledi, kutup gecesinde hiç enerji yakmadı</h1>
+   <p class="mute" id="lead">Aynı panel, aynı ısıtıcı. Karşılaştırılan "eşikli kontrol" rakip ürünlerin mantığı: kir algıladığı anda ışığa, saate, kar tahminine ve bataryaya bakmadan ısıtan ya da titreştiren basit kuraldır; KARDELEN ise yalnızca kazanç maliyeti aşınca müdahale eder.</p>
+   <div class="tabs" role="group" aria-label="Yıl" id="ytabs">
+    <button data-y="2023">2023</button><button data-y="2024">2024</button><button data-y="2025">2025</button>
+   </div>
+   <div class="tabs" role="group" aria-label="Panel düzeni" id="ptabs">
+    <button id="b-tam" data-p="tam">54,3° panel</button>
+    <button id="b-dik" data-p="dik">Dik (90°) panel</button>
+   </div>
+   <div class="figs" id="figs"><div class="load">Veri yükleniyor…</div></div>
+   <p class="small mute" id="cfgnote"></p>
+   <p class="small mute">Meteoroloji verisi: <a href="https://power.larc.nasa.gov/">NASA POWER</a> günlük verisi, Horseshoe Adası hücresi. Sıcaklık, nem, rüzgâr ve kar NASA'nın MERRA-2 yeniden analizinden; güneş ışınımı ve bulutluluk CERES uydu ölçümlerinden.</p>
+  </div>
+  <div>
+   <svg id="wheel" role="img" aria-label="Seçili yılın her günü için net kazanç ve karar"></svg>
+   <div class="key" id="key"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="gun">
+ <div class="wrap day">
+  <div>
+   <h2>Bir günü aç</h2>
+   <p class="mute small">Yıl çarkında bir güne dokunun ya da tarih seçin.</p>
+   <div class="navd">
+    <button id="prev" aria-label="Önceki gün">‹</button>
+    <select id="mon" aria-label="Ay"></select>
+    <select id="dd" aria-label="Gün"></select>
+    <button id="next" aria-label="Sonraki gün">›</button>
+   </div>
+   <div class="dec" id="ddec"></div>
+   <p id="dwhy" class="mute"></p>
+   <div class="wx" id="dwx"></div>
+  </div>
+  <div>
+   <h3 id="dh">Saatlik üretim</h3>
+   <svg class="chart" id="hour" height="280"></svg>
+   <div class="key">
+    <span style="--c:var(--ice)">Temiz olsaydı</span>
+    <span style="--c:#6b8794">Temizlemesiz</span>
+    <span style="--c:var(--acc)">KARDELEN</span>
+    <span style="--c:var(--heat)">Isıtma</span>
+    <span style="--c:var(--vib)">Titreşim</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ay">
+ <div class="wrap two">
+  <div>
+   <h2 id="mt">Kazanç ışığı izliyor, kayıp ise eşikli ısıtıcıda kışın büyüyor</h2>
+   <p class="mute">Her ay, temizlemesiz panele göre net kazanç (üretim artışı eksi müdahale enerjisi), Wh. Pembe: KARDELEN. Gri: "kar algılayınca ısıt" mantığıyla çalışan eşikli kontrol.</p>
+   <div class="mhead"><span></span><span>KARDELEN</span><span>Eşikli kontrol</span></div>
+   <div class="months" id="months"></div>
+  </div>
+  <div>
+   <h2>Yıl boyunca biriken net enerji</h2>
+   <svg class="chart" id="cum" height="260"></svg>
+   <h3 style="margin-top:22px">Batarya (12 V 20 Ah, 256 Wh)</h3>
+   <p class="mute small" id="battnote"></p>
+   <svg class="chart" id="batt" height="170"></svg>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="duzen">
+ <div class="wrap">
+  <h2 id="ct">İki panel, aynı yıl, aynı donanım</h2>
+  <p class="mute">20 W'lık tek panelin yıl boyunca bataryaya teslim ettiği net enerji (üretim eksi müdahale), kWh. İki panel de kuzeybatıya bakıyor ve titreşim + darbe ısıtma taşıyor; fark eğim ve kontrol mantığı.</p>
+  <div class="two" id="cmp"></div>
+  <div class="cfg" id="cfg"></div>
+ </div>
+</section>
+
+<section class="band" id="olcek">
+ <div class="wrap two">
+  <div>
+   <h2>Ölçekte ne demek</h2>
+   <p class="mute">Seçili düzende KARDELEN'in yıllık net kazancı, kurulu güce oranlanarak. Dizel karşılığı litre başına yaklaşık 3 kWh elektrik varsayımıyla.</p>
+   <div class="figs" id="scale"></div>
+  </div>
+  <div>
+   <h2>Varsayımlar değişirse</h2>
+   <p class="mute">Kırağı ve kar tutunması belirsiz olduğu için üç şiddet seviyesi denendi. Kazanılan pay, temizlemesiz kaybın yüzdesi.</p>
+   <div class="scroll"><table id="sens"></table></div>
+   <h3 style="margin-top:26px">Üç yıl, aynı sonuç</h3>
+   <p class="mute small">Bataryaya teslim edilen yıllık net enerji, kWh (orta senaryo). Sonuç tek bir şanslı yıla bağlı değil.</p>
+   <div class="scroll"><table id="years"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="yontem">
+ <div class="wrap two">
+  <div>
+   <h2>Nasıl hesaplandı</h2>
+   <ul>
+    <li><b>Hava:</b> NASA POWER günlük verisi, Horseshoe Adası (67,83° G, 67,24° B) en yakın hücre. Sıcaklık, nem, rüzgâr, kar ve yağış MERRA-2 yeniden analizinden; güneş ışınımı, yayınık ışınım, yüzey albedosu ve bulutluluk CERES SYN1deg uydu ürününden. 2023, 2024 ve 2025'in her günü, eksiksiz; sayfadaki yıl düğmeleri bu üç yılı seçer.</li>
+    <li><b>Paneller:</b> sahnedeki iki panel; ikisi de kuzeybatıya bakıyor, biri 54,3° (KARE'nin 2024 Horseshoe ölçüm geometrisi), biri dik (90°). İkisinde de aynı titreşim motoru ve darbe ısıtıcı var.</li>
+    <li><b>Işık panele:</b> günlük ışınım güneş geometrisiyle saatlere dağıtıldı; doğrudan, yayınık ve kardan yansıyan bileşenler iki panel yüzeyine taşındı. Kutupta güneş yazın da alçakta kaldığı için dik eğimler daha çok ışık alır, kardan yansıyan ışık da dik paneli besler. Panel 20 W monokristal, 0,12 m², soğukta verim artışı dahil.</li>
+    <li><b>Kar ve buz:</b> saatlik birikim ve kendiliğinden temizlenme modeli. Kar, eğimin kosinüsüyle orantılı tutunur ve kuvvetli rüzgârda savrulur; dik yüzeye yalnızca ıslak kar ve rüzgârla kırç yapışır; günlük kar ve yağış, günün içinde rastgele başlayan tek bir yağış bloğuna yerleştirildi; güneşle ısınan yüzeyde kar kayar (Marion ve ark. 2013 ölçütü), eriyip yeniden donan kar titreşimle kopmaz, kırağı nemli ve soğuk saatlerde birikir.</li>
+    <li><b>Müdahale maliyeti:</b> darbe ısıtma, buz-cam ara yüzünde 0,1 mm filmi eritmek ve camı 0 °C'ye çıkarmak için gereken ısı × 2 kayıp çarpanı; soğuk arttıkça pahalanır (−10 °C'de panel başına yaklaşık 6,6 Wh). Titreşim olay başına 0,15 Wh.</li>
+    <li><b>Karar motoru:</b> her saat, kir algılanınca önümüzdeki 24 saat hava tahminiyle iki geleceği simüle eder: "şimdi temizle" ve "bekle". Fark, müdahale maliyetinin 1,5 katını (k) aşarsa en kârlı müdahaleyi seçer. Üç sert kural da var: yalnızca panele ışık düşerken müdahale eder (gece asla), önümüzdeki 3 saatte paneli yeniden örtecek kar bekleniyorsa kar dinene kadar bekler, iki titreşim arasında en az 2 saat bırakır. Tahmine bilerek hata eklendi: ışınımda ±%25 sapma, kar tahmininde %15 ıskalama. Batarya %30'un altındaysa ısıtma kilitli.</li>
+    <li><b>Eşikli kontrol:</b> karşılaştırma için aynı donanımın akılsız sürümü: "kir algılandı, öyleyse ısıt (ya da titreştir)". Işığa, geceye, kar tahminine ve maliyete bakmaz; yalnızca batarya tamamen boşsa durur. Piyasadaki otomatik kar eritme modlarının mantığı budur.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Neye dikkat</h2>
+   <ul>
+    <li>Bu bir ölçüm değil, gerçek hava verisi üzerinde fiziksel model simülasyonu. Kar tutunma ve kırağı katsayıları literatür ve mühendislik varsayımı; saha testinin amacı tam olarak bunları ölçmek.</li>
+    <li>Hücre 0,5–1° çözünürlükte; deniz ve kara karışık. Kamp ölçeğindeki mikro iklim farklı olabilir. KARE'nin Horseshoe meteoroloji istasyonu verisiyle yeniden koşulabilir.</li>
+    <li>54,3° panelde kar bağlanmışsa ısıtma ve titreşim birlikte uygulanıyor; dik panelde tek başına ısıtma yeterli sayıldı, çünkü eriyen ara yüzden buz doğrudan düşer.</li>
+    <li>Ölçek rakamları tek panelin sonucunun doğrusal büyütülmesi; büyük dizide sıra gölgelenmesi ve kar kayma farkı hesaba katılmadı.</li>
+   </ul>
+   <p class="small mute">Veri: NASA Langley POWER projesi, AWS Open Data (nasa-power S3: merra2 ve syn1deg günlük zarr), erişim 12 Aralık 2026. Simülasyon kodu ve günlük tablolar proje klasöründe: kardelen-yillik-sim/.</p>
+  </div>
+ </div>
+</section>
+
 <script>
-const V = {"gunler": [["2023-04-01", 0.023, 0.201, 0.201, 1.16, -6.4, 1, "TEMİZLE", "kazanç 209 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-04-02", 0.048, 0.416, 0.416, 1.23, -6.4, 1, "TEMİZLE", "kazanç 221 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-04-03", 0.07, 0.623, 0.623, 1.1, -0.2, 1, "TEMİZLE", "kazanç 197 Wh/m² > 1,5 × 12 Wh/m²"], ["2023-04-04", 0.326, 0.879, 0.879, 1.28, -2.1, 0, "", ""], ["2023-04-05", 0.671, 1.225, 1.225, 1.73, -3.4, 0, "", ""], ["2023-04-06", 0.714, 1.63, 1.63, 2.13, -2.9, 1, "TEMİZLE", "kazanç 744 Wh/m² > 1,5 × 20 Wh/m²"], ["2023-04-07", 0.862, 2.031, 2.031, 2.0, -8.0, 0, "", ""], ["2023-04-08", 0.876, 2.129, 2.129, 0.68, -8.2, 1, "TEMİZLE", "kazanç 122 Wh/m² > 1,5 × 37 Wh/m²"], ["2023-04-09", 0.906, 2.39, 2.39, 1.5, -8.9, 1, "TEMİZLE", "kazanç 1199 Wh/m² > 1,5 × 39 Wh/m²"], ["2023-04-10", 1.074, 2.844, 2.844, 2.27, -8.7, 0, "", ""], ["2023-04-11", 1.397, 3.422, 3.422, 2.89, -7.0, 0, "", ""], ["2023-04-12", 1.412, 3.552, 3.552, 0.74, -2.0, 1, "TEMİZLE", "kazanç 132 Wh/m² > 1,5 × 17 Wh/m²"], ["2023-04-13", 1.436, 3.78, 3.78, 1.21, -1.3, 1, "TEMİZLE", "kazanç 219 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-04-14", 1.452, 3.928, 3.928, 0.82, -1.4, 1, "TEMİZLE", "kazanç 147 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-04-15", 1.47, 4.085, 4.085, 0.89, -3.3, 1, "TEMİZLE", "kazanç 644 Wh/m² > 1,5 × 21 Wh/m²"], ["2023-04-16", 1.526, 4.237, 4.237, 0.76, -10.8, 0, "", ""], ["2023-04-17", 1.741, 4.622, 4.622, 1.92, -12.4, 0, "", ""], ["2023-04-18", 1.9, 4.851, 4.851, 1.15, -11.4, 0, "", ""], ["2023-04-19", 2.011, 4.994, 4.994, 0.71, -13.8, 0, "", ""], ["2023-04-20", 2.172, 5.182, 5.182, 0.94, -12.8, 0, "", ""], ["2023-04-21", 2.4, 5.438, 5.438, 1.28, -11.5, 0, "", ""], ["2023-04-22", 2.578, 5.63, 5.63, 0.96, -11.4, 0, "", ""], ["2023-04-23", 2.739, 5.8, 5.8, 0.85, -13.1, 0, "", ""], ["2023-04-24", 2.934, 6.002, 6.002, 1.01, -12.8, 0, "", ""], ["2023-04-25", 3.096, 6.169, 6.169, 0.83, -8.9, 0, "", ""], ["2023-04-26", 3.116, 6.337, 6.337, 0.99, -6.2, 1, "TEMİZLE", "kazanç 179 Wh/m² > 1,5 × 30 Wh/m²"], ["2023-04-27", 3.131, 6.458, 6.458, 0.76, -6.2, 1, "TEMİZLE", "kazanç 436 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-04-28", 3.193, 6.626, 6.626, 0.84, -10.3, 0, "", ""], ["2023-04-29", 3.286, 6.791, 6.791, 0.83, -13.8, 0, "", ""], ["2023-04-30", 3.293, 6.803, 6.798, 0.36, -15.3, 1, "BEKLE", "yeni kar geliyor"], ["2023-05-01", 3.301, 6.828, 6.823, 0.4, -13.8, 1, "TEMİZLE", "kazanç 381 Wh/m² > 1,5 × 54 Wh/m²"], ["2023-05-02", 3.311, 6.935, 6.93, 0.54, -12.9, 0, "", ""], ["2023-05-03", 3.399, 7.172, 7.167, 1.19, -14.3, 0, "", ""], ["2023-05-04", 3.493, 7.34, 7.334, 0.84, -11.6, 0, "", ""], ["2023-05-05", 3.67, 7.596, 7.591, 1.28, -12.5, 0, "", ""], ["2023-05-06", 3.758, 7.708, 7.703, 0.56, -17.8, 0, "", ""], ["2023-05-07", 3.77, 7.761, 7.756, 0.61, -18.2, 1, "TEMİZLE", "kazanç 110 Wh/m² > 1,5 × 68 Wh/m²"], ["2023-05-08", 3.777, 7.789, 7.784, 0.34, -9.5, 1, "TEMİZLE", "kazanç 62 Wh/m² > 1,5 × 41 Wh/m²"], ["2023-05-09", 3.786, 7.84, 7.835, 0.46, -9.4, 1, "TEMİZLE", "kazanç 82 Wh/m² > 1,5 × 41 Wh/m²"], ["2023-05-10", 3.792, 7.88, 7.875, 0.33, -4.5, 1, "TEMİZLE", "kazanç 59 Wh/m² > 1,5 × 25 Wh/m²"], ["2023-05-11", 3.796, 7.886, 7.878, 0.16, -4.6, 1, "BEKLE", "yeni kar geliyor"], ["2023-05-12", 3.805, 7.956, 7.947, 0.47, -4.0, 1, "TEMİZLE", "kazanç 84 Wh/m² > 1,5 × 24 Wh/m²"], ["2023-05-13", 3.813, 8.019, 8.011, 0.39, -1.1, 1, "TEMİZLE", "kazanç 70 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-05-14", 3.816, 8.04, 8.032, 0.16, -0.2, 1, "TEMİZLE", "kazanç 29 Wh/m² > 1,5 × 12 Wh/m²"], ["2023-05-15", 3.821, 8.067, 8.059, 0.24, -3.2, 1, "TEMİZLE", "kazanç 168 Wh/m² > 1,5 × 21 Wh/m²"], ["2023-05-16", 3.828, 8.141, 8.133, 0.37, -4.1, 0, "", ""], ["2023-05-17", 3.835, 8.205, 8.197, 0.32, -6.2, 0, "", ""], ["2023-05-18", 3.84, 8.255, 8.247, 0.25, -10.0, 0, "", ""], ["2023-05-19", 3.844, 8.267, 8.252, 0.24, -7.8, 1, "BEKLE", "yeni kar geliyor"], ["2023-05-20", 3.85, 8.293, 8.278, 0.3, -7.3, 1, "TEMİZLE", "kazanç 54 Wh/m² > 1,5 × 34 Wh/m²"], ["2023-05-21", 3.853, 8.283, 8.281, 0.12, -7.1, 1, "BEKLE", "yeni kar geliyor"], ["2023-05-22", 3.856, 8.298, 8.296, 0.16, -1.8, 1, "TEMİZLE", "kazanç 66 Wh/m² > 1,5 × 17 Wh/m²"], ["2023-05-23", 3.86, 8.34, 8.337, 0.21, 0.1, 0, "", ""], ["2023-05-24", 3.866, 8.375, 8.372, 0.28, -3.0, 1, "TEMİZLE", "kazanç 92 Wh/m² > 1,5 × 20 Wh/m²"], ["2023-05-25", 3.87, 8.422, 8.42, 0.24, -6.0, 0, "", ""], ["2023-05-26", 3.875, 8.44, 8.424, 0.23, -5.2, 1, "BEKLE", "yeni kar geliyor"], ["2023-05-27", 3.884, 8.497, 8.481, 0.45, -7.0, 1, "TEMİZLE", "kazanç 319 Wh/m² > 1,5 × 33 Wh/m²"], ["2023-05-28", 3.891, 8.566, 8.549, 0.34, -10.8, 0, "", ""], ["2023-05-29", 3.91, 8.761, 8.745, 0.98, -13.0, 0, "", ""], ["2023-05-30", 3.969, 8.92, 8.904, 0.79, -12.8, 0, "", ""], ["2023-05-31", 3.988, 9.056, 9.04, 0.95, -13.6, 1, "TEMİZLE", "kazanç 171 Wh/m² > 1,5 × 54 Wh/m²"], ["2023-06-01", 4.015, 9.266, 9.25, 1.33, -14.3, 1, "TEMİZLE", "kazanç 240 Wh/m² > 1,5 × 56 Wh/m²"], ["2023-06-02", 4.015, 9.266, 9.25, 0.0, -14.7, 0, "", ""], ["2023-06-03", 4.015, 9.236, 9.25, 0.0, -6.3, 1, "BEKLE", "güneş yok"], ["2023-06-04", 4.015, 9.215, 9.25, 0.0, -3.3, 1, "BEKLE", "güneş yok"], ["2023-06-05", 4.015, 9.215, 9.25, 0.0, -7.2, 0, "BEKLE", "güneş yok"], ["2023-06-06", 4.015, 9.215, 9.25, 0.0, -12.6, 0, "BEKLE", "güneş yok"], ["2023-06-07", 4.015, 9.215, 9.25, 0.0, -16.0, 0, "BEKLE", "güneş yok"], ["2023-06-08", 4.015, 9.215, 9.25, 0.0, -17.4, 0, "BEKLE", "güneş yok"], ["2023-06-09", 4.015, 9.154, 9.25, 0.0, -15.9, 1, "BEKLE", "güneş yok"], ["2023-06-10", 4.015, 9.154, 9.25, 0.0, -18.0, 0, "BEKLE", "güneş yok"], ["2023-06-11", 4.015, 9.154, 9.25, 0.0, -14.9, 0, "BEKLE", "güneş yok"], ["2023-06-12", 4.015, 9.154, 9.25, 0.0, -14.2, 0, "BEKLE", "güneş yok"], ["2023-06-13", 4.015, 9.154, 9.25, 0.0, -16.5, 0, "BEKLE", "güneş yok"], ["2023-06-14", 4.015, 9.092, 9.25, 0.0, -16.2, 1, "BEKLE", "güneş yok"], ["2023-06-15", 4.015, 9.092, 9.25, 0.0, -13.0, 0, "BEKLE", "güneş yok"], ["2023-06-16", 4.015, 9.043, 9.25, 0.0, -12.0, 1, "BEKLE", "güneş yok"], ["2023-06-17", 4.015, 9.043, 9.25, 0.0, -15.0, 0, "BEKLE", "güneş yok"], ["2023-06-18", 4.015, 9.043, 9.25, 0.0, -18.1, 0, "BEKLE", "güneş yok"], ["2023-06-19", 4.015, 9.043, 9.25, 0.0, -21.6, 0, "BEKLE", "güneş yok"], ["2023-06-20", 4.015, 9.043, 9.25, 0.0, -22.1, 0, "BEKLE", "güneş yok"], ["2023-06-21", 4.015, 9.043, 9.25, 0.0, -18.5, 0, "BEKLE", "güneş yok"], ["2023-06-22", 4.015, 9.043, 9.25, 0.0, -25.1, 0, "BEKLE", "güneş yok"], ["2023-06-23", 4.015, 8.966, 9.25, 0.0, -20.9, 1, "BEKLE", "güneş yok"], ["2023-06-24", 4.015, 8.966, 9.25, 0.0, -18.4, 0, "BEKLE", "güneş yok"], ["2023-06-25", 4.015, 8.966, 9.25, 0.0, -19.8, 0, "BEKLE", "güneş yok"], ["2023-06-26", 4.015, 8.966, 9.25, 0.0, -19.9, 0, "BEKLE", "güneş yok"], ["2023-06-27", 4.015, 8.966, 9.25, 0.0, -13.9, 0, "BEKLE", "güneş yok"], ["2023-06-28", 4.015, 8.926, 9.25, 0.0, -9.4, 1, "BEKLE", "güneş yok"], ["2023-06-29", 4.015, 8.926, 9.25, 0.0, -13.2, 0, "BEKLE", "güneş yok"], ["2023-06-30", 4.015, 8.926, 9.25, 0.0, -14.5, 0, "BEKLE", "güneş yok"], ["2023-07-01", 4.015, 8.878, 9.25, 0.0, -11.7, 1, "BEKLE", "güneş yok"], ["2023-07-02", 4.015, 8.878, 9.25, 0.0, -7.6, 0, "BEKLE", "güneş yok"], ["2023-07-03", 4.015, 8.849, 9.25, 0.0, -5.5, 1, "BEKLE", "güneş yok"], ["2023-07-04", 4.015, 8.849, 9.25, 0.0, -9.5, 0, "BEKLE", "güneş yok"], ["2023-07-05", 4.015, 8.849, 9.25, 0.0, -12.6, 0, "BEKLE", "güneş yok"], ["2023-07-06", 4.015, 8.849, 9.25, 0.0, -12.3, 0, "BEKLE", "güneş yok"], ["2023-07-07", 4.015, 8.85, 9.25, 0.0, -12.7, 0, "BEKLE", "güneş yok"], ["2023-07-08", 4.015, 8.85, 9.25, 0.0, -12.8, 0, "BEKLE", "güneş yok"], ["2023-07-09", 4.015, 8.85, 9.25, 0.0, -11.8, 0, "BEKLE", "güneş yok"], ["2023-07-10", 4.015, 8.821, 9.25, 0.0, -5.9, 1, "BEKLE", "güneş yok"], ["2023-07-11", 4.08, 9.456, 9.885, 3.27, -2.5, 1, "TEMİZLE", "kazanç 588 Wh/m² > 1,5 × 19 Wh/m²"], ["2023-07-12", 4.112, 9.757, 10.186, 1.58, -1.4, 1, "TEMİZLE", "kazanç 488 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-07-13", 4.195, 9.983, 10.412, 1.13, -1.5, 0, "", ""], ["2023-07-14", 4.217, 10.183, 10.612, 1.08, -1.3, 1, "TEMİZLE", "kazanç 194 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-07-15", 4.23, 10.294, 10.724, 0.67, -3.5, 1, "TEMİZLE", "kazanç 120 Wh/m² > 1,5 × 22 Wh/m²"], ["2023-07-16", 4.255, 10.508, 10.937, 1.21, -5.5, 1, "TEMİZLE", "kazanç 218 Wh/m² > 1,5 × 28 Wh/m²"], ["2023-07-17", 4.263, 10.568, 10.998, 0.45, -5.7, 1, "TEMİZLE", "kazanç 81 Wh/m² > 1,5 × 29 Wh/m²"], ["2023-07-18", 4.274, 10.638, 11.067, 0.52, -7.1, 1, "TEMİZLE", "kazanç 93 Wh/m² > 1,5 × 33 Wh/m²"], ["2023-07-19", 4.285, 10.675, 11.104, 0.58, -21.4, 1, "TEMİZLE", "kazanç 370 Wh/m² > 1,5 × 78 Wh/m²"], ["2023-07-20", 4.328, 10.789, 11.219, 0.57, -27.6, 0, "", ""], ["2023-07-21", 4.429, 10.97, 11.4, 0.9, -20.7, 0, "", ""], ["2023-07-22", 4.441, 11.033, 11.462, 0.6, -14.6, 1, "TEMİZLE", "kazanç 108 Wh/m² > 1,5 × 57 Wh/m²"], ["2023-07-23", 4.453, 11.117, 11.546, 0.59, -7.5, 1, "TEMİZLE", "kazanç 107 Wh/m² > 1,5 × 35 Wh/m²"], ["2023-07-24", 4.458, 11.155, 11.584, 0.3, -3.2, 1, "TEMİZLE", "kazanç 53 Wh/m² > 1,5 × 21 Wh/m²"], ["2023-07-25", 4.469, 11.224, 11.653, 0.55, -9.3, 1, "TEMİZLE", "kazanç 98 Wh/m² > 1,5 × 40 Wh/m²"], ["2023-07-26", 4.481, 11.306, 11.735, 0.6, -8.8, 1, "TEMİZLE", "kazanç 109 Wh/m² > 1,5 × 39 Wh/m²"], ["2023-07-27", 4.494, 11.396, 11.826, 0.61, -6.2, 1, "TEMİZLE", "kazanç 109 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-07-28", 4.505, 11.454, 11.883, 0.55, -13.2, 1, "TEMİZLE", "kazanç 519 Wh/m² > 1,5 × 53 Wh/m²"], ["2023-07-29", 4.543, 11.559, 11.988, 0.53, -21.7, 0, "", ""], ["2023-07-30", 4.746, 11.921, 12.35, 1.81, -23.7, 0, "", ""], ["2023-07-31", 4.755, 11.959, 12.389, 0.44, -12.1, 1, "TEMİZLE", "kazanç 263 Wh/m² > 1,5 × 49 Wh/m²"], ["2023-08-01", 4.762, 12.03, 12.459, 0.35, -16.4, 0, "", ""], ["2023-08-02", 4.775, 12.163, 12.593, 0.67, -18.4, 0, "", ""], ["2023-08-03", 4.827, 12.304, 12.733, 0.7, -16.5, 0, "", ""], ["2023-08-04", 4.861, 12.365, 12.795, 0.31, -18.2, 0, "", ""], ["2023-08-05", 5.019, 12.648, 13.078, 1.42, -19.6, 0, "", ""], ["2023-08-06", 5.03, 12.692, 13.122, 0.55, -17.7, 1, "TEMİZLE", "kazanç 171 Wh/m² > 1,5 × 67 Wh/m²"], ["2023-08-07", 5.06, 12.771, 13.201, 0.4, -17.0, 0, "", ""], ["2023-08-08", 5.072, 12.849, 13.278, 0.61, -11.0, 1, "TEMİZLE", "kazanç 111 Wh/m² > 1,5 × 46 Wh/m²"], ["2023-08-09", 5.077, 12.857, 13.287, 0.23, -8.3, 1, "TEMİZLE", "kazanç 136 Wh/m² > 1,5 × 37 Wh/m²"], ["2023-08-10", 5.087, 12.963, 13.392, 0.53, -20.7, 0, "", ""], ["2023-08-11", 5.094, 12.97, 13.4, 0.37, -17.5, 1, "BEKLE", "yeni kar geliyor"], ["2023-08-12", 5.105, 13.006, 13.41, 0.53, -18.9, 1, "BEKLE", "yeni kar geliyor"], ["2023-08-13", 5.122, 13.111, 13.515, 0.83, -15.6, 1, "TEMİZLE", "kazanç 312 Wh/m² > 1,5 × 60 Wh/m²"], ["2023-08-14", 5.189, 13.292, 13.697, 0.91, -22.4, 0, "", ""], ["2023-08-15", 5.218, 13.511, 13.915, 1.47, -20.4, 1, "TEMİZLE", "kazanç 265 Wh/m² > 1,5 × 75 Wh/m²"], ["2023-08-16", 5.231, 13.603, 14.007, 0.64, -7.8, 1, "TEMİZLE", "kazanç 115 Wh/m² > 1,5 × 36 Wh/m²"], ["2023-08-17", 5.244, 13.713, 14.118, 0.65, -2.5, 1, "TEMİZLE", "kazanç 116 Wh/m² > 1,5 × 19 Wh/m²"], ["2023-08-18", 5.267, 13.909, 14.313, 1.16, -8.4, 1, "TEMİZLE", "kazanç 210 Wh/m² > 1,5 × 37 Wh/m²"], ["2023-08-19", 5.278, 13.968, 14.373, 0.54, -11.7, 1, "TEMİZLE", "kazanç 96 Wh/m² > 1,5 × 48 Wh/m²"], ["2023-08-20", 5.289, 14.014, 14.418, 0.56, -17.7, 1, "TEMİZLE", "kazanç 101 Wh/m² > 1,5 × 67 Wh/m²"], ["2023-08-21", 5.304, 14.096, 14.5, 0.74, -17.8, 1, "TEMİZLE", "kazanç 134 Wh/m² > 1,5 × 67 Wh/m²"], ["2023-08-22", 5.32, 14.203, 14.608, 0.79, -12.3, 1, "TEMİZLE", "kazanç 142 Wh/m² > 1,5 × 50 Wh/m²"], ["2023-08-23", 5.343, 14.366, 14.771, 1.15, -17.5, 1, "TEMİZLE", "kazanç 553 Wh/m² > 1,5 × 66 Wh/m²"], ["2023-08-24", 5.485, 14.751, 15.155, 1.92, -23.8, 0, "", ""], ["2023-08-25", 5.497, 14.785, 15.189, 0.59, -23.4, 1, "TEMİZLE", "kazanç 650 Wh/m² > 1,5 × 85 Wh/m²"], ["2023-08-26", 5.659, 15.223, 15.627, 2.19, -21.1, 0, "", ""], ["2023-08-27", 5.752, 15.389, 15.793, 0.83, -17.9, 0, "", ""], ["2023-08-28", 6.16, 15.98, 16.384, 2.95, -19.6, 0, "", ""], ["2023-08-29", 6.523, 16.442, 16.846, 2.31, -22.4, 0, "", ""], ["2023-08-30", 6.74, 16.699, 17.103, 1.28, -22.6, 0, "", ""], ["2023-08-31", 6.936, 16.918, 17.322, 1.09, -17.7, 0, "", ""], ["2023-09-01", 7.605, 17.64, 18.045, 3.61, -21.3, 0, "", ""], ["2023-09-02", 8.519, 18.604, 19.008, 4.82, -19.3, 0, "", ""], ["2023-09-03", 8.577, 19.106, 19.51, 2.9, -21.3, 1, "TEMİZLE", "kazanç 2003 Wh/m² > 1,5 × 78 Wh/m²"], ["2023-09-04", 8.786, 19.671, 20.075, 2.82, -22.2, 0, "", ""], ["2023-09-05", 9.39, 20.752, 21.156, 5.41, -17.0, 0, "", ""], ["2023-09-06", 9.425, 21.073, 21.478, 1.76, -6.4, 1, "TEMİZLE", "kazanç 318 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-09-07", 9.486, 21.658, 22.062, 3.01, -2.3, 1, "TEMİZLE", "kazanç 2060 Wh/m² > 1,5 × 18 Wh/m²"], ["2023-09-08", 9.824, 22.573, 22.978, 4.58, -6.1, 0, "", ""], ["2023-09-09", 10.255, 23.344, 23.748, 3.85, -10.9, 0, "", ""], ["2023-09-10", 11.021, 24.452, 24.856, 5.54, -13.3, 0, "", ""], ["2023-09-11", 11.904, 25.579, 25.983, 5.64, -17.3, 0, "", ""], ["2023-09-12", 12.818, 26.655, 27.059, 5.38, -16.6, 0, "", ""], ["2023-09-13", 13.314, 27.21, 27.614, 2.78, -16.1, 0, "", ""], ["2023-09-14", 14.102, 28.061, 28.465, 4.25, -18.2, 0, "", ""], ["2023-09-15", 15.068, 29.08, 29.484, 5.1, -24.2, 0, "", ""], ["2023-09-16", 16.216, 30.271, 30.675, 5.95, -26.5, 0, "", ""], ["2023-09-17", 17.376, 31.461, 31.865, 5.95, -23.7, 0, "", ""], ["2023-09-18", 17.426, 31.902, 32.306, 2.53, -16.8, 1, "TEMİZLE", "kazanç 1892 Wh/m² > 1,5 × 64 Wh/m²"], ["2023-09-19", 17.659, 32.532, 32.936, 3.15, -15.0, 0, "", ""], ["2023-09-20", 18.2, 33.5, 33.904, 4.84, -22.2, 0, "", ""], ["2023-09-21", 18.291, 34.346, 34.75, 4.54, -16.1, 1, "TEMİZLE", "kazanç 817 Wh/m² > 1,5 × 62 Wh/m²"], ["2023-09-22", 18.338, 34.764, 35.168, 2.35, -12.9, 1, "TEMİZLE", "kazanç 1362 Wh/m² > 1,5 × 52 Wh/m²"], ["2023-09-23", 18.724, 35.808, 36.212, 5.22, -17.0, 0, "", ""], ["2023-09-24", 18.768, 36.21, 36.615, 2.2, -8.1, 1, "TEMİZLE", "kazanç 395 Wh/m² > 1,5 × 37 Wh/m²"], ["2023-09-25", 18.861, 37.099, 37.503, 4.67, -11.2, 1, "TEMİZLE", "kazanç 1169 Wh/m² > 1,5 × 46 Wh/m²"], ["2023-09-26", 18.996, 37.463, 37.867, 1.82, -13.7, 0, "", ""], ["2023-09-27", 19.059, 38.048, 38.452, 3.16, -11.5, 1, "TEMİZLE", "kazanç 569 Wh/m² > 1,5 × 47 Wh/m²"], ["2023-09-28", 19.151, 38.92, 39.325, 4.6, -11.7, 1, "TEMİZLE", "kazanç 828 Wh/m² > 1,5 × 48 Wh/m²"], ["2023-09-29", 19.26, 39.959, 40.363, 5.43, -11.7, 1, "TEMİZLE", "kazanç 978 Wh/m² > 1,5 × 48 Wh/m²"], ["2023-09-30", 19.306, 40.384, 40.789, 2.3, -7.3, 1, "TEMİZLE", "kazanç 414 Wh/m² > 1,5 × 34 Wh/m²"], ["2023-10-01", 19.45, 41.788, 42.192, 7.19, -7.8, 1, "TEMİZLE", "kazanç 1295 Wh/m² > 1,5 × 35 Wh/m²"], ["2023-10-02", 19.537, 42.621, 43.026, 4.37, -9.3, 1, "TEMİZLE", "kazanç 786 Wh/m² > 1,5 × 40 Wh/m²"], ["2023-10-03", 19.639, 43.589, 43.993, 5.07, -11.1, 1, "TEMİZLE", "kazanç 2697 Wh/m² > 1,5 × 46 Wh/m²"], ["2023-10-04", 20.086, 44.798, 45.202, 6.04, -12.0, 0, "", ""], ["2023-10-05", 20.519, 45.573, 45.977, 3.88, -14.6, 0, "", ""], ["2023-10-06", 21.325, 46.738, 47.142, 5.83, -15.9, 0, "", ""], ["2023-10-07", 22.093, 47.719, 48.123, 4.9, -20.0, 0, "", ""], ["2023-10-08", 23.043, 48.838, 49.242, 5.6, -21.6, 0, "", ""], ["2023-10-09", 24.393, 50.347, 50.752, 7.55, -16.4, 0, "", ""], ["2023-10-10", 24.485, 51.208, 51.612, 4.58, -14.5, 1, "TEMİZLE", "kazanç 825 Wh/m² > 1,5 × 57 Wh/m²"], ["2023-10-11", 24.564, 51.961, 52.365, 3.96, -8.9, 1, "TEMİZLE", "kazanç 713 Wh/m² > 1,5 × 39 Wh/m²"], ["2023-10-12", 24.656, 52.852, 53.257, 4.6, -5.5, 1, "TEMİZLE", "kazanç 828 Wh/m² > 1,5 × 28 Wh/m²"], ["2023-10-13", 24.757, 53.811, 54.215, 5.06, -13.4, 1, "TEMİZLE", "kazanç 3306 Wh/m² > 1,5 × 53 Wh/m²"], ["2023-10-14", 25.291, 55.255, 55.659, 7.22, -17.4, 0, "", ""], ["2023-10-15", 25.972, 56.472, 56.877, 6.09, -16.0, 0, "", ""], ["2023-10-16", 26.1, 57.708, 58.112, 6.42, -11.7, 1, "TEMİZLE", "kazanç 2094 Wh/m² > 1,5 × 48 Wh/m²"], ["2023-10-17", 26.487, 58.751, 59.156, 5.22, -10.5, 0, "", ""], ["2023-10-18", 26.562, 59.454, 59.858, 3.76, -11.9, 1, "TEMİZLE", "kazanç 676 Wh/m² > 1,5 × 49 Wh/m²"], ["2023-10-19", 26.713, 60.924, 61.328, 7.55, -9.2, 1, "TEMİZLE", "kazanç 1359 Wh/m² > 1,5 × 40 Wh/m²"], ["2023-10-20", 26.878, 62.533, 62.937, 8.28, -11.2, 1, "TEMİZLE", "kazanç 2259 Wh/m² > 1,5 × 46 Wh/m²"], ["2023-10-21", 27.195, 63.388, 63.792, 4.27, -14.0, 0, "", ""], ["2023-10-22", 27.321, 64.599, 65.003, 6.3, -12.0, 1, "TEMİZLE", "kazanç 1134 Wh/m² > 1,5 × 49 Wh/m²"], ["2023-10-23", 27.445, 65.819, 66.224, 6.23, -4.9, 1, "TEMİZLE", "kazanç 1122 Wh/m² > 1,5 × 26 Wh/m²"], ["2023-10-24", 27.554, 66.859, 67.264, 5.44, -11.5, 1, "TEMİZLE", "kazanç 3468 Wh/m² > 1,5 × 47 Wh/m²"], ["2023-10-25", 28.048, 68.195, 68.599, 6.68, -13.0, 0, "", ""], ["2023-10-26", 28.847, 69.625, 70.029, 7.15, -11.9, 0, "", ""], ["2023-10-27", 29.584, 70.691, 71.095, 5.33, -11.0, 0, "", ""], ["2023-10-28", 30.585, 71.967, 72.371, 6.38, -10.3, 0, "", ""], ["2023-10-29", 30.745, 73.532, 73.937, 8.03, -9.6, 1, "TEMİZLE", "kazanç 1446 Wh/m² > 1,5 × 41 Wh/m²"], ["2023-10-30", 30.872, 74.786, 75.19, 6.36, -2.1, 1, "TEMİZLE", "kazanç 2696 Wh/m² > 1,5 × 18 Wh/m²"], ["2023-10-31", 31.51, 76.51, 76.914, 8.62, -5.1, 0, "", ""], ["2023-11-01", 31.646, 77.826, 78.23, 6.76, -8.2, 1, "TEMİZLE", "kazanç 1217 Wh/m² > 1,5 × 37 Wh/m²"], ["2023-11-02", 31.785, 79.179, 79.583, 6.95, -8.6, 1, "TEMİZLE", "kazanç 1252 Wh/m² > 1,5 × 38 Wh/m²"], ["2023-11-03", 31.904, 80.345, 80.749, 5.95, -4.0, 1, "TEMİZLE", "kazanç 1071 Wh/m² > 1,5 × 24 Wh/m²"], ["2023-11-04", 32.019, 81.479, 81.883, 5.74, -1.2, 1, "TEMİZLE", "kazanç 1034 Wh/m² > 1,5 × 15 Wh/m²"], ["2023-11-05", 32.152, 82.788, 83.192, 6.67, -4.7, 1, "TEMİZLE", "kazanç 1201 Wh/m² > 1,5 × 26 Wh/m²"], ["2023-11-06", 32.293, 84.175, 84.579, 7.04, -3.4, 1, "TEMİZLE", "kazanç 1268 Wh/m² > 1,5 × 22 Wh/m²"], ["2023-11-07", 32.472, 85.938, 86.343, 8.95, -5.1, 1, "TEMİZLE", "kazanç 1612 Wh/m² > 1,5 × 27 Wh/m²"], ["2023-11-08", 32.595, 87.137, 87.541, 6.13, -5.5, 1, "TEMİZLE", "kazanç 1104 Wh/m² > 1,5 × 28 Wh/m²"], ["2023-11-09", 32.732, 88.496, 88.9, 6.89, -2.5, 1, "TEMİZLE", "kazanç 1240 Wh/m² > 1,5 × 19 Wh/m²"], ["2023-11-10", 32.895, 90.097, 90.501, 8.12, -3.7, 1, "TEMİZLE", "kazanç 1461 Wh/m² > 1,5 × 23 Wh/m²"], ["2023-11-11", 33.032, 91.439, 91.843, 6.86, -5.8, 1, "TEMİZLE", "kazanç 1234 Wh/m² > 1,5 × 29 Wh/m²"], ["2023-11-12", 33.147, 92.56, 92.964, 5.76, -6.3, 1, "TEMİZLE", "kazanç 1036 Wh/m² > 1,5 × 31 Wh/m²"], ["2023-11-13", 33.274, 93.802, 94.206, 6.32, -3.6, 1, "TEMİZLE", "kazanç 1138 Wh/m² > 1,5 × 22 Wh/m²"], ["2023-11-14", 33.429, 95.329, 95.734, 7.79, -6.1, 1, "TEMİZLE", "kazanç 1402 Wh/m² > 1,5 × 30 Wh/m²"], ["2023-11-15", 33.58, 96.807, 97.211, 7.55, -7.0, 1, "TEMİZLE", "kazanç 4274 Wh/m² > 1,5 × 33 Wh/m²"], ["2023-11-16", 34.174, 98.411, 98.815, 8.02, -7.4, 0, "", ""], ["2023-11-17", 35.088, 100.045, 100.45, 8.17, -7.0, 0, "", ""], ["2023-11-18", 36.335, 101.85, 102.254, 9.02, -7.6, 0, "", ""], ["2023-11-19", 37.859, 103.794, 104.198, 9.72, -8.9, 0, "", ""], ["2023-11-20", 39.428, 105.643, 106.047, 9.25, -8.0, 0, "", ""], ["2023-11-21", 41.114, 107.529, 107.933, 9.43, -6.3, 0, "", ""], ["2023-11-22", 42.687, 109.227, 109.632, 8.49, -4.5, 0, "", ""], ["2023-11-23", 44.209, 110.832, 111.236, 8.02, -5.5, 0, "", ""], ["2023-11-24", 45.78, 112.462, 112.866, 8.15, -5.5, 0, "", ""], ["2023-11-25", 47.237, 113.958, 114.362, 7.48, -5.6, 0, "", ""], ["2023-11-26", 48.831, 115.58, 115.985, 8.11, -6.0, 0, "", ""], ["2023-11-27", 49.012, 117.37, 117.774, 9.06, -3.3, 1, "TEMİZLE", "kazanç 1630 Wh/m² > 1,5 × 21 Wh/m²"], ["2023-11-28", 49.145, 118.686, 119.091, 6.65, -0.8, 1, "TEMİZLE", "kazanç 4351 Wh/m² > 1,5 × 13 Wh/m²"], ["2023-11-29", 49.823, 120.52, 120.924, 9.17, -1.0, 0, "", ""], ["2023-11-30", 50.757, 122.191, 122.595, 8.36, -1.9, 0, "", ""], ["2023-12-01", 51.856, 123.78, 124.184, 7.94, -1.8, 0, "", ""], ["2023-12-02", 53.105, 125.373, 125.777, 7.97, -3.4, 0, "", ""], ["2023-12-03", 54.557, 127.084, 127.488, 8.55, -3.2, 0, "", ""], ["2023-12-04", 54.689, 128.381, 128.785, 6.61, -4.0, 1, "TEMİZLE", "kazanç 4249 Wh/m² > 1,5 × 24 Wh/m²"], ["2023-12-05", 55.338, 130.135, 130.539, 8.77, -5.4, 0, "", ""], ["2023-12-06", 56.258, 131.781, 132.185, 8.23, -3.7, 0, "", ""], ["2023-12-07", 56.429, 133.471, 133.875, 8.55, -2.9, 1, "TEMİZLE", "kazanç 1539 Wh/m² > 1,5 × 20 Wh/m²"], ["2023-12-08", 56.579, 134.955, 135.359, 7.49, -1.0, 1, "TEMİZLE", "kazanç 1348 Wh/m² > 1,5 × 14 Wh/m²"], ["2023-12-09", 56.725, 136.399, 136.804, 7.31, -1.7, 1, "TEMİZLE", "kazanç 1315 Wh/m² > 1,5 × 16 Wh/m²"], ["2023-12-10", 56.858, 137.713, 138.117, 6.67, -3.2, 1, "TEMİZLE", "kazanç 1201 Wh/m² > 1,5 × 21 Wh/m²"], ["2023-12-11", 57.0, 139.111, 139.515, 7.08, -2.4, 1, "TEMİZLE", "kazanç 4177 Wh/m² > 1,5 × 18 Wh/m²"], ["2023-12-12", 57.57, 140.653, 141.057, 7.71, -2.3, 0, "", ""], ["2023-12-13", 58.511, 142.335, 142.739, 8.41, -3.2, 0, "", ""], ["2023-12-14", 59.658, 143.995, 144.399, 8.3, -3.0, 0, "", ""], ["2023-12-15", 60.953, 145.646, 146.051, 8.26, -1.9, 0, "", ""], ["2023-12-16", 62.513, 147.485, 147.889, 9.19, -2.0, 0, "", ""], ["2023-12-17", 62.669, 149.021, 149.425, 7.76, -1.7, 1, "TEMİZLE", "kazanç 1397 Wh/m² > 1,5 × 16 Wh/m²"], ["2023-12-18", 62.793, 150.257, 150.661, 6.24, -0.6, 1, "TEMİZLE", "kazanç 1124 Wh/m² > 1,5 × 13 Wh/m²"], ["2023-12-19", 62.944, 151.743, 152.147, 7.53, -2.6, 1, "TEMİZLE", "kazanç 1355 Wh/m² > 1,5 × 19 Wh/m²"], ["2023-12-20", 63.097, 153.252, 153.656, 7.64, -3.0, 1, "TEMİZLE", "kazanç 2896 Wh/m² > 1,5 × 20 Wh/m²"], ["2023-12-21", 63.722, 154.94, 155.345, 8.44, -2.4, 0, "", ""], ["2023-12-22", 63.87, 156.411, 156.816, 7.43, -1.5, 1, "TEMİZLE", "kazanç 4475 Wh/m² > 1,5 × 16 Wh/m²"], ["2023-12-23", 64.501, 158.115, 158.519, 8.52, -1.9, 0, "", ""], ["2023-12-24", 65.497, 159.897, 160.301, 8.91, -2.8, 0, "", ""], ["2023-12-25", 65.635, 161.26, 161.665, 6.92, -2.8, 1, "TEMİZLE", "kazanç 4216 Wh/m² > 1,5 × 20 Wh/m²"], ["2023-12-26", 66.263, 162.958, 163.362, 8.49, -2.6, 0, "", ""], ["2023-12-27", 67.159, 164.561, 164.965, 8.02, -2.5, 0, "", ""], ["2023-12-28", 68.26, 166.153, 166.557, 7.96, -2.3, 0, "", ""], ["2023-12-29", 69.714, 168.008, 168.412, 9.27, -2.7, 0, "", ""], ["2023-12-30", 71.194, 169.752, 170.156, 8.72, -2.0, 0, "", ""], ["2023-12-31", 72.663, 171.395, 171.799, 8.22, -1.7, 0, "", ""], ["2024-01-01", 74.173, 173.026, 173.43, 8.15, -1.6, 0, "", ""], ["2024-01-02", 74.328, 174.562, 174.966, 7.75, -1.1, 1, "TEMİZLE", "kazanç 1396 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-01-03", 74.472, 175.994, 176.398, 7.22, -0.6, 1, "TEMİZLE", "kazanç 2874 Wh/m² > 1,5 × 13 Wh/m²"], ["2024-01-04", 75.119, 177.742, 178.146, 8.74, -0.8, 0, "", ""], ["2024-01-05", 75.244, 178.972, 179.376, 6.22, -1.3, 1, "TEMİZLE", "kazanç 1120 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-01-06", 75.406, 180.577, 180.981, 8.1, -1.1, 1, "TEMİZLE", "kazanç 1458 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-01-07", 75.575, 182.249, 182.653, 8.44, -1.4, 1, "TEMİZLE", "kazanç 4685 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-01-08", 76.17, 183.859, 184.263, 8.05, -1.8, 0, "", ""], ["2024-01-09", 77.237, 185.767, 186.171, 9.54, -1.8, 0, "", ""], ["2024-01-10", 77.376, 187.139, 187.543, 6.94, -2.0, 1, "TEMİZLE", "kazanç 1250 Wh/m² > 1,5 × 17 Wh/m²"], ["2024-01-11", 77.539, 188.75, 189.155, 8.15, -2.1, 1, "TEMİZLE", "kazanç 1466 Wh/m² > 1,5 × 17 Wh/m²"], ["2024-01-12", 77.697, 190.317, 190.721, 7.91, -1.3, 1, "TEMİZLE", "kazanç 4503 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-01-13", 78.318, 191.995, 192.399, 8.39, -2.4, 0, "", ""], ["2024-01-14", 79.292, 193.739, 194.143, 8.72, -3.4, 0, "", ""], ["2024-01-15", 80.579, 195.6, 196.004, 9.31, -3.5, 0, "", ""], ["2024-01-16", 81.876, 197.254, 197.658, 8.27, -3.0, 0, "", ""], ["2024-01-17", 83.227, 198.846, 199.25, 7.96, -2.0, 0, "", ""], ["2024-01-18", 84.656, 200.445, 200.849, 7.99, -1.1, 0, "", ""], ["2024-01-19", 86.235, 202.149, 202.554, 8.52, -2.9, 0, "", ""], ["2024-01-20", 87.832, 203.834, 204.238, 8.42, -2.6, 0, "", ""], ["2024-01-21", 89.385, 205.446, 205.85, 8.06, -2.6, 0, "", ""], ["2024-01-22", 90.812, 206.91, 207.314, 7.32, -1.9, 0, "", ""], ["2024-01-23", 92.603, 208.733, 209.137, 9.12, -1.6, 0, "", ""], ["2024-01-24", 94.121, 210.27, 210.675, 7.69, -1.8, 0, "", ""], ["2024-01-25", 95.67, 211.832, 212.237, 7.81, -2.1, 0, "", ""], ["2024-01-26", 95.819, 213.305, 213.709, 7.47, -3.5, 1, "TEMİZLE", "kazanç 1345 Wh/m² > 1,5 × 22 Wh/m²"], ["2024-01-27", 95.965, 214.744, 215.148, 7.31, -3.6, 1, "TEMİZLE", "kazanç 4139 Wh/m² > 1,5 × 22 Wh/m²"], ["2024-01-28", 96.57, 216.379, 216.783, 8.18, -3.3, 0, "", ""], ["2024-01-29", 97.41, 217.881, 218.285, 7.51, -2.0, 0, "", ""], ["2024-01-30", 97.562, 219.391, 219.795, 7.63, -1.5, 1, "TEMİZLE", "kazanç 4116 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-01-31", 98.144, 220.962, 221.366, 7.85, -2.3, 0, "", ""], ["2024-02-01", 98.97, 222.439, 222.843, 7.39, -2.0, 0, "", ""], ["2024-02-02", 100.092, 224.064, 224.468, 8.12, -1.9, 0, "", ""], ["2024-02-03", 101.122, 225.377, 225.781, 6.57, -2.0, 0, "", ""], ["2024-02-04", 102.59, 227.106, 227.51, 8.65, -2.2, 0, "", ""], ["2024-02-05", 102.723, 228.423, 228.828, 6.69, -2.9, 1, "TEMİZLE", "kazanç 1204 Wh/m² > 1,5 × 20 Wh/m²"], ["2024-02-06", 102.81, 229.274, 229.679, 4.35, -2.5, 1, "TEMİZLE", "kazanç 783 Wh/m² > 1,5 × 19 Wh/m²"], ["2024-02-07", 102.949, 230.641, 231.045, 6.92, -2.2, 1, "TEMİZLE", "kazanç 3402 Wh/m² > 1,5 × 18 Wh/m²"], ["2024-02-08", 103.405, 231.874, 232.278, 6.16, -3.6, 0, "", ""], ["2024-02-09", 104.055, 233.036, 233.441, 5.81, -3.9, 0, "", ""], ["2024-02-10", 104.159, 234.059, 234.463, 5.2, -2.4, 1, "TEMİZLE", "kazanç 2052 Wh/m² > 1,5 × 19 Wh/m²"], ["2024-02-11", 104.618, 235.298, 235.702, 6.2, -3.5, 0, "", ""], ["2024-02-12", 104.734, 236.445, 236.849, 5.82, -2.1, 1, "TEMİZLE", "kazanç 1048 Wh/m² > 1,5 × 18 Wh/m²"], ["2024-02-13", 104.823, 237.321, 237.725, 4.44, -0.2, 1, "TEMİZLE", "kazanç 799 Wh/m² > 1,5 × 12 Wh/m²"], ["2024-02-14", 104.926, 238.334, 238.739, 5.15, -1.6, 1, "TEMİZLE", "kazanç 927 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-02-15", 105.014, 239.2, 239.605, 4.41, -1.5, 1, "TEMİZLE", "kazanç 793 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-02-16", 105.105, 240.095, 240.499, 4.54, -0.7, 1, "TEMİZLE", "kazanç 817 Wh/m² > 1,5 × 13 Wh/m²"], ["2024-02-17", 105.208, 241.113, 241.518, 5.15, -0.0, 1, "TEMİZLE", "kazanç 927 Wh/m² > 1,5 × 11 Wh/m²"], ["2024-02-18", 105.304, 242.06, 242.464, 4.83, -2.8, 1, "TEMİZLE", "kazanç 869 Wh/m² > 1,5 × 20 Wh/m²"], ["2024-02-19", 105.416, 243.163, 243.567, 5.6, -1.8, 1, "TEMİZLE", "kazanç 1008 Wh/m² > 1,5 × 17 Wh/m²"], ["2024-02-20", 105.498, 243.968, 244.372, 4.1, -1.5, 1, "TEMİZLE", "kazanç 738 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-02-21", 105.587, 244.835, 245.239, 4.42, -1.7, 1, "TEMİZLE", "kazanç 1822 Wh/m² > 1,5 × 16 Wh/m²"], ["2024-02-22", 106.009, 245.976, 246.38, 5.71, -2.8, 0, "", ""], ["2024-02-23", 106.118, 247.043, 247.447, 5.43, -2.8, 1, "TEMİZLE", "kazanç 977 Wh/m² > 1,5 × 20 Wh/m²"], ["2024-02-24", 106.285, 248.7, 249.104, 8.35, -0.6, 1, "TEMİZLE", "kazanç 1504 Wh/m² > 1,5 × 13 Wh/m²"], ["2024-02-25", 106.402, 249.855, 250.259, 5.85, -1.2, 1, "TEMİZLE", "kazanç 1701 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-02-26", 106.669, 250.576, 250.98, 3.61, 0.6, 0, "", ""], ["2024-02-27", 107.46, 251.367, 251.771, 3.96, 1.3, 0, "", ""], ["2024-02-28", 108.108, 252.016, 252.42, 3.24, 0.8, 0, "", ""], ["2024-02-29", 108.196, 252.883, 253.287, 4.4, -0.2, 1, "TEMİZLE", "kazanç 2591 Wh/m² > 1,5 × 12 Wh/m²"], ["2024-03-01", 108.506, 253.719, 254.124, 4.18, -1.6, 0, "", ""], ["2024-03-02", 109.156, 254.883, 255.288, 5.82, -3.0, 0, "", ""], ["2024-03-03", 110.002, 256.107, 256.511, 6.12, -2.7, 0, "", ""], ["2024-03-04", 110.056, 256.632, 257.036, 2.68, -0.1, 1, "TEMİZLE", "kazanç 483 Wh/m² > 1,5 × 11 Wh/m²"], ["2024-03-05", 111.024, 257.601, 258.005, 4.84, 0.8, 0, "", ""], ["2024-03-06", 111.825, 258.401, 258.805, 4.0, 0.1, 0, "", ""], ["2024-03-07", 112.681, 259.258, 259.662, 4.28, 0.1, 0, "", ""], ["2024-03-08", 113.483, 260.059, 260.464, 4.01, 0.3, 0, "", ""], ["2024-03-09", 113.581, 261.028, 261.432, 4.92, -1.4, 1, "TEMİZLE", "kazanç 885 Wh/m² > 1,5 × 15 Wh/m²"], ["2024-03-10", 113.679, 261.987, 262.391, 4.91, -3.6, 1, "TEMİZLE", "kazanç 884 Wh/m² > 1,5 × 22 Wh/m²"], ["2024-03-11", 113.762, 262.783, 263.188, 4.12, -5.3, 1, "TEMİZLE", "kazanç 741 Wh/m² > 1,5 × 28 Wh/m²"], ["2024-03-12", 113.847, 263.619, 264.023, 4.28, -3.4, 1, "TEMİZLE", "kazanç 771 Wh/m² > 1,5 × 22 Wh/m²"], ["2024-03-13", 113.928, 264.398, 264.802, 4.02, -4.5, 1, "TEMİZLE", "kazanç 2320 Wh/m² > 1,5 × 25 Wh/m²"], ["2024-03-14", 114.238, 265.235, 265.639, 4.19, -8.0, 0, "", ""], ["2024-03-15", 114.761, 266.171, 266.575, 4.68, -9.1, 0, "", ""], ["2024-03-16", 114.828, 266.802, 267.206, 3.33, -7.9, 1, "TEMİZLE", "kazanç 600 Wh/m² > 1,5 × 36 Wh/m²"], ["2024-03-17", 114.898, 267.477, 267.881, 3.51, -5.2, 1, "TEMİZLE", "kazanç 633 Wh/m² > 1,5 × 27 Wh/m²"], ["2024-03-18", 114.974, 268.219, 268.624, 3.82, -3.6, 1, "TEMİZLE", "kazanç 688 Wh/m² > 1,5 × 22 Wh/m²"], ["2024-03-19", 115.048, 268.931, 269.335, 3.68, -4.0, 1, "TEMİZLE", "kazanç 2037 Wh/m² > 1,5 × 23 Wh/m²"], ["2024-03-20", 115.323, 269.674, 270.078, 3.71, -8.3, 0, "", ""], ["2024-03-21", 115.762, 270.46, 270.864, 3.93, -8.7, 0, "", ""], ["2024-03-22", 115.879, 271.586, 271.99, 5.86, -10.8, 1, "TEMİZLE", "kazanç 1880 Wh/m² > 1,5 × 45 Wh/m²"], ["2024-03-23", 116.218, 272.504, 272.908, 4.59, -7.5, 0, "", ""], ["2024-03-24", 116.286, 273.155, 273.559, 3.38, -4.3, 1, "TEMİZLE", "kazanç 608 Wh/m² > 1,5 × 24 Wh/m²"], ["2024-03-25", 116.353, 273.806, 274.211, 3.35, -2.6, 1, "TEMİZLE", "kazanç 2309 Wh/m² > 1,5 × 19 Wh/m²"], ["2024-03-26", 116.752, 274.885, 275.289, 5.39, -5.9, 0, "", ""], ["2024-03-27", 117.209, 275.702, 276.106, 4.08, -9.0, 0, "", ""], ["2024-03-28", 117.269, 276.279, 276.683, 3.03, -5.4, 1, "TEMİZLE", "kazanç 1348 Wh/m² > 1,5 × 28 Wh/m²"], ["2024-03-29", 117.599, 277.171, 277.576, 4.46, -8.1, 0, "", ""], ["2024-03-30", 117.664, 277.793, 278.197, 3.24, -5.1, 1, "TEMİZLE", "kazanç 584 Wh/m² > 1,5 × 27 Wh/m²"], ["2024-03-31", 117.737, 278.491, 278.895, 3.63, -5.5, 1, "TEMİZLE", "kazanç 1961 Wh/m² > 1,5 × 28 Wh/m²"]], "ozet": {"net_kwh_m2": {"mud": 117.73683983268063, "esik": 278.4907791202025, "kar": 278.8949617002585}, "temizlik_sayisi": {"esik": 176, "kar": 159}, "temizlik_enerjisi_kwh_m2": {"esik": 5.663773, "kar": 4.898937}, "bekle_sayisi": 45, "kar_olayi": 176, "gunes_yok_gun": 39, "karanlikta_temizlik_kwh_m2": {"esik": 0.44708149999999997, "kar": 0.0}}, "sentetik": false};
-const G = V.gunler, n = G.length;
-const AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-const RENK = ["#9aa5b1", "#e07a5f", "#2a9d8f"];
-const fmt = (x, d) => x.toFixed(d).replace(".", ",");
-const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const oz = V.ozet;
-document.getElementById("n_mud").textContent = fmt(oz.net_kwh_m2.mud, 1) + " kWh/m²";
-document.getElementById("n_esik").textContent = fmt(oz.net_kwh_m2.esik, 1) + " kWh/m²";
-document.getElementById("n_kar").textContent = fmt(oz.net_kwh_m2.kar, 1) + " kWh/m²";
-document.getElementById("t_esik").textContent = oz.temizlik_sayisi.esik + " temizlik";
-document.getElementById("t_kar").textContent = oz.temizlik_sayisi.kar + " temizlik, " + oz.bekle_sayisi + " gün bekledi";
-if (V.sentetik) {
-  document.getElementById("uyari").innerHTML = '<div class="uyari">SENTETİK TEST VERİSİ: gerçek değil, sunumda kullanma.</div>';
+{
+const AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+const DEC={isit:['Isıttı','var(--heat)','Tahmini kazanç, darbe ısıtmanın maliyetinin 1,5 katını aştı; ara yüz eritildi, buz kaydı.'],
+ titres:['Titreştirdi','var(--vib)','Kuru kar ya da ince kırağı: en ucuz müdahale yeterli, kazanç maliyetin çok üstünde.'],
+ kar_geliyor:['Bekledi: kar yağıyor','var(--snow)','Panel kirli ama kar sürüyor ya da önümüzdeki 3 saatte bekleniyor; kar dinmeden temizlemek enerjiyi boşa harcar.'],
+ karanlik:['Bekledi: ışık yok','var(--dark)','Panel kirli ama üzerine ışık düşmüyor; sistem gece müdahale etmez, sabah ışıkla birlikte karar verir. Kutup gecesi boyunca hiç müdahale yok.'],
+ karsiz:['Bekledi: kârsız','#7d97a3','Kazanç var ama güvenlik payıyla maliyeti karşılamıyor; güneş zaten kendisi temizleyebilir.'],
+ kilit:['Kilit: batarya düşük','#c6d4da','Batarya %30 eşiğinin altında; sistem kendini korumak için ısıtmıyor.'],
+ temiz:['Temiz','#16495a','Panel temiz, işlem gerekmedi.']};
+const NAME={dik:'Dik (90°) panel',tam:'54,3° panel'};
+const NOTE={dik:'Dik panelde kar pek tutunmaz; kayıp kırç, kırağı ve ıslak kardan gelir. Karar motoru önce titreşimi dener, gerekirse darbe ısıtmaya geçer. Kardan yansıyan ışık dik paneli besler.',
+ tam:'54,3° panel güneşi daha iyi görür ama karı tutar. Karar motoru önce ucuz titreşimi dener, kar bağlanmışsa darbe ısıtma + titreşime geçer.'};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:d,minimumFractionDigits:d});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tip=$('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-250);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>{tip.style.display='none'};
+let D,P='tam',DAY=44,YR=2025;const CACHE={};
+
+$('key').innerHTML=Object.entries(DEC).map(([k,v])=>`<span style="--c:${v[1]}">${v[0]}</span>`).join('')+'<span style="--c:var(--acc)">Net kayıp günü</span><span style="--c:#1f5566">İç halka: güneş potansiyeli</span>';
+
+function figs(){
+ const s=D.sum.orta[P];
+ const lossPct=100*s.loss/s.ideal;
+ $('figs').innerHTML=[
+  [fmt(100*s.rec_k)+'%','Kar ve buz kaybının KARDELEN\'in geri kazandığı payı','a'],
+  [fmt(100*s.rec_e)+'%','Aynı donanımla eşikli kontrolün geri kazandığı pay',''],
+  [fmt(lossPct)+'%','Hiç temizlenmeyen panelin yıllık kaybı',''],
+  [fmt(s.kard_down)+' / '+fmt(s.esik_down),'Batarya boşalıp sistemin durduğu saat: KARDELEN / eşikli','']
+ ].map(f=>`<div class="fig"><div class="num ${f[2]}">${f[0]}</div><div>${f[1]}</div></div>`).join('');
+ $('cfgnote').textContent=NOTE[P];
+ for(const b of document.querySelectorAll('#ptabs button'))b.setAttribute('aria-pressed',b.dataset.p===P);
+ for(const b of document.querySelectorAll('#ytabs button'))b.setAttribute('aria-pressed',+b.dataset.y===YR);
+ $('ylab').textContent=YR;
 }
 
-const cv = document.getElementById("c"), ctx = cv.getContext("2d");
-const g = document.getElementById("g");
-g.max = n - 1;
-g.value = n - 1;
-let ymin = 0, ymax = 0;
-for (const r of G) for (const v of [r[1], r[2], r[3]]) { if (v < ymin) ymin = v; if (v > ymax) ymax = v; }
-if (ymax - ymin < 1e-9) ymax = ymin + 1;
+function wheel(){
+ const svg=$('wheel');const W=Math.min(svg.clientWidth||520,640);svg.setAttribute('viewBox',`0 0 ${W} ${W}`);svg.setAttribute('height',W);
+ const c=W/2,R0=W*0.16,R1=W*0.29,R2=Math.min(W*0.47,c-32);
+ const p=D.p[P];const n=D.days.length;
+ const maxI=Math.max(...p.ideal),maxG=Math.max(...p.net_k.map(Math.abs),1);
+ const sq=v=>Math.sqrt(Math.max(v,0));
+ let h='';
+ // ay çizgileri
+ for(let m=0;m<12;m++){const di=new Date(Date.UTC(YR,m,1));const i=Math.round((di-Date.UTC(YR,0,1))/864e5);const a=i/n*2*Math.PI-Math.PI/2;
+  h+=`<line x1="${c+R0*Math.cos(a)}" y1="${c+R0*Math.sin(a)}" x2="${c+(R2+4)*Math.cos(a)}" y2="${c+(R2+4)*Math.sin(a)}" stroke="var(--line)"/>`;
+  const am=(i+15)/n*2*Math.PI-Math.PI/2;h+=`<text x="${c+(R2+16)*Math.cos(am)}" y="${c+(R2+16)*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle">${AY[m]}</text>`}
+ h+=`<circle cx="${c}" cy="${c}" r="${R1}" fill="none" stroke="var(--line)"/>`;
+ const bw=Math.max(1.2,2*Math.PI*R1/n*0.8);
+ for(let i=0;i<n;i++){
+  const a=(i+0.5)/n*2*Math.PI-Math.PI/2,ca=Math.cos(a),sa=Math.sin(a);
+  const ri=R1-(R1-R0)*sq(p.ideal[i]/maxI);
+  h+=`<line x1="${c+R1*ca}" y1="${c+R1*sa}" x2="${c+ri*ca}" y2="${c+ri*sa}" stroke="#1f5566" stroke-width="${bw}"/>`;
+  const g=p.net_k[i],dc=DEC[p.dec[i]][1];
+  if(g>0.3){const ro=R1+3+(R2-R1-3)*sq(g/maxG);h+=`<line x1="${c+(R1+3)*ca}" y1="${c+(R1+3)*sa}" x2="${c+ro*ca}" y2="${c+ro*sa}" stroke="${dc}" stroke-width="${bw}"/>`}
+  else if(g<-0.3){h+=`<line x1="${c+(R1+3)*ca}" y1="${c+(R1+3)*sa}" x2="${c+(R1+9)*ca}" y2="${c+(R1+9)*sa}" stroke="var(--acc)" stroke-width="${bw}"/>`}
+  else{h+=`<line x1="${c+(R1+3)*ca}" y1="${c+(R1+3)*sa}" x2="${c+(R1+7)*ca}" y2="${c+(R1+7)*sa}" stroke="${dc}" stroke-width="${bw}"/>`}
+  h+=`<line class="sp" data-i="${i}" x1="${c+R0*ca}" y1="${c+R0*sa}" x2="${c+R2*ca}" y2="${c+R2*sa}" stroke="transparent" stroke-width="${Math.max(bw,4)}"/>`;
+ }
+ const a=(DAY+0.5)/n*2*Math.PI-Math.PI/2;
+ h+=`<line x1="${c+R0*Math.cos(a)}" y1="${c+R0*Math.sin(a)}" x2="${c+R2*Math.cos(a)}" y2="${c+R2*Math.sin(a)}" stroke="var(--ice)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+ const s=D.sum.orta[P];
+ h+=`<text x="${c}" y="${c-14}" text-anchor="middle" style="fill:var(--ink);font:700 ${Math.round(W*0.06)}px 'Space Grotesk'">+${fmt(s.net_k/1000,1)}</text>`;
+ h+=`<text x="${c}" y="${c+12}" text-anchor="middle">kWh net / yıl</text><text x="${c}" y="${c+30}" text-anchor="middle">20 W panel</text>`;
+ svg.innerHTML=h;
+}
+$('wheel').addEventListener('click',e=>{const t=e.target.closest('.sp');if(t){DAY=+t.dataset.i;update(true)}});
+$('wheel').addEventListener('mousemove',e=>{const t=e.target.closest('.sp');if(!t)return hideTip();const i=+t.dataset.i,p=D.p[P];
+ showTip(e,`<b>${esc(dstr(i))}</b><br>${esc(DEC[p.dec[i]][0])}<br>Net: ${fmt(p.net_k[i],1)} Wh · ${fmt(D.w.t[i],1)} °C · kar ${fmt(D.w.sn[i],1)} mm`)});
+$('wheel').addEventListener('mouseleave',hideTip);
 
-function adimBul(aralik) {
-  const s = Math.pow(10, Math.floor(Math.log10(aralik / 4)));
-  for (const m of [1, 2, 5, 10]) if (aralik / (s * m) <= 6) return s * m;
-  return s * 10;
+const AYL=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const dstr=i=>{const d=new Date(Date.UTC(YR,0,1+i));return d.getUTCDate()+' '+AYL[d.getUTCMonth()]+' '+YR};
+function fillDays(mo){const nd=new Date(Date.UTC(YR,mo+1,0)).getUTCDate();$('dd').innerHTML=Array.from({length:nd},(_,k)=>`<option value="${k+1}">${k+1}</option>`).join('')}
+$('mon').innerHTML=AYL.map((a,k)=>`<option value="${k}">${a}</option>`).join('');
+const pickDay=()=>{const i=Math.round((Date.UTC(YR,+$('mon').value,+$('dd').value)-Date.UTC(YR,0,1))/864e5);DAY=Math.min(D.days.length-1,Math.max(0,i));update()};
+
+function day(){
+ const i=DAY,p=D.p[P],w=D.w;
+ {const d=new Date(Date.UTC(YR,0,1+i));$('mon').value=d.getUTCMonth();fillDays(d.getUTCMonth());$('dd').value=d.getUTCDate();}
+ const dc=DEC[p.dec[i]];
+ $('ddec').textContent=dc[0];$('ddec').style.color=dc[1].startsWith('#16')?'var(--ink)':dc[1];
+ const extra=p.kard_n[i]?` Bugün ${p.kard_n[i]} müdahale, ${fmt(p.kard_int[i],1)} Wh harcandı.`:'';
+ $('dwhy').textContent=dc[2]+extra;
+ const cells=[[fmt(w.tn[i],1)+' / '+fmt(w.tx[i],1)+' °C','en düşük / en yüksek'],[fmt(w.sn[i],1)+' mm','kar (su eşdeğeri)'],[fmt(w.ws[i],1)+' m/s','rüzgâr'],
+  [fmt(w.g[i]*24/1000,2)+' kWh/m²','yatay güneş'],[fmt(w.rh[i])+'%','bağıl nem'],[fmt(w.cl[i])+'%','bulutluluk'],
+  [fmt(p.pasif[i],1)+' Wh','temizlemesiz üretim'],[fmt(p.kard[i],1)+' Wh','KARDELEN üretimi'],[(p.net_k[i]>=0?'+':'')+fmt(p.net_k[i],1)+' Wh','net kazanç']];
+ $('dwx').innerHTML=cells.map(c=>`<div><b>${c[0]}</b><small>${c[1]}</small></div>`).join('');
+ $('dh').textContent='Saatlik üretim · '+dstr(i);
+ hour();
 }
 
-function ciz(son) {
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
-  cv.width = Math.round(W * dpr);
-  cv.height = Math.round(H * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  const L = 44, R = 10, T = 10, B = 24;
-  const x = i => L + (W - L - R) * i / Math.max(1, n - 1);
-  const y = v => T + (H - T - B) * (1 - (v - ymin) / (ymax - ymin));
-  const genislik = Math.max(1, (W - L - R) / n);
-  ctx.fillStyle = "rgba(69,123,157,0.22)";
-  for (let i = 0; i < n; i++) if (G[i][4] < 0.01) ctx.fillRect(x(i), T, genislik + 0.5, H - T - B);
-  ctx.strokeStyle = "rgba(159,176,191,0.3)";
-  ctx.lineWidth = 1;
-  ctx.fillStyle = "#9fb0bf";
-  ctx.font = "11px system-ui, sans-serif";
-  const adim = adimBul(ymax - ymin);
-  for (let v = Math.ceil(ymin / adim) * adim; v <= ymax + 1e-9; v += adim) {
-    ctx.beginPath(); ctx.moveTo(L, y(v)); ctx.lineTo(W - R, y(v)); ctx.stroke();
-    ctx.fillText(fmt(v, 0), 4, y(v) + 4);
-  }
-  let onceki = "";
-  for (let i = 0; i < n; i++) {
-    const ay = G[i][0].slice(5, 7);
-    if (ay !== onceki) { onceki = ay; ctx.fillText(AYLAR[+ay - 1], x(i) + 2, H - 7); }
-  }
-  for (let s = 0; s < 3; s++) {
-    ctx.strokeStyle = RENK[s];
-    ctx.lineWidth = s === 2 ? 3 : 2;
-    ctx.beginPath();
-    for (let i = 0; i <= son; i++) {
-      const px = x(i), py = y(G[i][s + 1]);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-  }
-  ctx.strokeStyle = "rgba(232,238,243,0.55)";
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(x(son), T); ctx.lineTo(x(son), H - B); ctx.stroke();
+function hour(){
+ const svg=$('hour'),W=svg.clientWidth||600,H=280,m={l:40,r:10,t:12,b:30};
+ const h=D.h[P],o=DAY*24;
+ const sl=a=>a.slice(o,o+24);
+ const C=sl(h.c),Pp=sl(h.p),K=sl(h.k),KI=sl(h.ki),KK=sl(h.kk);
+ const mx=Math.max(1,...C,...K)*1.1;
+ const x=j=>m.l+(W-m.l-m.r)*(j+0.5)/24,y=v=>m.t+(H-m.t-m.b)*(1-v/mx);
+ const path=a=>a.map((v,j)=>(j?'L':'M')+x(j).toFixed(1)+','+y(v).toFixed(1)).join('');
+ let s='';
+ for(let t=0;t<=4;t++){const v=mx/1.1*t/4;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v,v<3?1:0)}</text>`}
+ for(let j=0;j<24;j+=3)s+=`<text x="${x(j)}" y="${H-8}" text-anchor="middle">${String(j).padStart(2,'0')}</text>`;
+ s+=`<text x="${m.l}" y="${m.t-2}">W</text>`;
+ s+=`<path d="${path(C)}" fill="none" stroke="var(--ice)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<path d="${path(Pp)}" fill="none" stroke="#6b8794" stroke-width="2.5"/>`;
+ s+=`<path d="${path(K)}" fill="none" stroke="var(--acc)" stroke-width="3"/>`;
+ KK.forEach((k,j)=>{if(k){const col=k===1?'var(--vib)':'var(--heat)';s+=`<circle cx="${x(j)}" cy="${y(0)-8}" r="6" fill="${col}"><title>${k===1?'Titreşim':k===2?'Darbe ısıtma':'Isıtma + titreşim'} · ${fmt(KI[j],2)} Wh</title></circle>`}});
+ if(Math.max(...C)<0.05)s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" style="font-size:16px">Güneş yok: üretilecek enerji de, harcanacak enerji de yok.</text>`;
+ svg.innerHTML=s;
 }
 
-function gunYaz(i) {
-  const r = G[i], p = r[0].split("-");
-  let karar = '<span style="color:#9fb0bf">Karar gerekmedi: panel temiz</span>';
-  if (r[7]) {
-    const renk = r[7] === "TEMİZLE" ? "#2a9d8f" : "#e9c46a";
-    karar = '<span class="karar" style="color:' + renk + '">' + esc(r[7]) + "</span> " + esc(r[8]);
-  }
-  document.getElementById("gun").innerHTML = "<b>" + p[2] + "." + p[1] + "." + p[0] + "</b> · eğik yüzey ışınımı " +
-    fmt(r[4], 2) + " kWh/m² · hava " + fmt(r[5], 1) + " °C · " + (r[6] ? "kar yağdı" : "kar yok") + "<br>KARDELEN: " + karar;
+function months(){
+ const p=D.p[P];const mk=Array(12).fill(0),me=Array(12).fill(0);
+ D.days.forEach((d,i)=>{const mo=+d.slice(5,7)-1;mk[mo]+=p.net_k[i];me[mo]+=p.net_e[i]});
+ const mx=Math.max(...mk.map(Math.abs),...me.map(Math.abs));const mn=Math.min(0,...mk,...me);
+ const z=100*(-mn)/(mx-mn||1);
+ const bar=(v,col)=>{const w=100*Math.abs(v)/(mx-mn||1);const l=v>=0?z:z-w;return `<div class="bar" title="${fmt(v)} Wh"><i style="left:${l}%;width:${w}%;background:${v<0?'#6b8794':col}"></i>${v<0?'':''}</div>`};
+ $('months').innerHTML=AY.map((a,i)=>`<div class="mrow"><span>${a}</span>${bar(mk[i],'var(--acc)')}${bar(me[i],'#9cb9c4')}</div>`).join('')+
+  `<div class="mrow small mute"><span></span><span>Yıl: +${fmt(mk.reduce((a,b)=>a+b))} Wh</span><span>Yıl: ${fmt(me.reduce((a,b)=>a+b))} Wh</span></div>`;
+ const negE=me.filter(v=>v<-1).length;
+ $('mt').textContent=negE?`Eşikli kontrol ${negE} ayda panelin kazandığından fazlasını yaktı; KARDELEN hiçbir ayda eksiye düşmedi`:'Kazanç ışığı izliyor; KARDELEN aynı kazancı çok daha az enerjiyle sağlıyor';
+ if(mk.some(v=>v<-1))$('mt').textContent='Kazanç ışığı izliyor';
 }
 
-function goster(i) { ciz(i); gunYaz(i); }
+function line(id,series,H,yl,zero){
+ const svg=$(id),W=svg.clientWidth||600,m={l:46,r:10,t:10,b:24};
+ const all=series.flatMap(s=>s.v);const mx=Math.max(...all),mn=Math.min(zero?0:Infinity,...all);
+ const x=i=>m.l+(W-m.l-m.r)*i/(series[0].v.length-1),y=v=>m.t+(H-m.t-m.b)*(1-(v-mn)/(mx-mn||1));
+ let s='';
+ for(let t=0;t<=3;t++){const v=mn+(mx-mn)*t/3;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ [0,90,181,273].forEach((i,k)=>s+=`<text x="${x(i)}" y="${H-6}">${['Oca','Nis','Tem','Eki'][k]}</text>`);
+ s+=`<text x="${m.l}" y="${m.t+2}" dominant-baseline="hanging" dx="4">${yl}</text>`;
+ for(const se of series)s+=`<path d="${se.v.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('')}" fill="none" stroke="${se.c}" stroke-width="${se.w||2.5}"/><text x="${W-m.r}" y="${y(se.v[se.v.length-1])-6}" text-anchor="end" style="fill:${se.c}">${se.n}</text>`;
+ s+=`<line x1="${x(DAY)}" x2="${x(DAY)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ice)" stroke-dasharray="3 3"/>`;
+ svg.innerHTML=s;
+}
+const cum=a=>{let t=0;return a.map(v=>t+=v)};
+function charts(){
+ const p=D.p[P];
+ line('cum',[{v:cum(p.net_e),c:'#9cb9c4',n:'Eşikli'},{v:cum(p.net_k),c:'var(--acc)',n:'KARDELEN',w:3}],260,'Wh',true);
+ line('batt',[{v:p.soc_e,c:'#9cb9c4',n:'Eşikli'},{v:p.soc_k,c:'var(--acc)',n:'KARDELEN',w:3}],170,'Wh, gün sonu',true);
+ const s=D.sum.orta[P];
+ $('battnote').textContent=s.esik_down>0?`Eşikli kontrol kışın ışık yokken de ısıttığı için batarya ${fmt(s.esik_down)} saat boyunca boş kaldı: kayıt ve iletim durdu. KARDELEN'de bu süre ${fmt(s.kard_down)} saat.`:'Her iki sistemde de batarya yıl boyu yetti.';
+}
 
-let zamanlayici = null;
-const dugme = document.getElementById("oynat");
-function dur() { if (zamanlayici) { clearInterval(zamanlayici); zamanlayici = null; } dugme.textContent = "Oynat"; }
-dugme.addEventListener("click", () => {
-  if (zamanlayici) { dur(); return; }
-  let i = 0;
-  dugme.textContent = "Durdur";
-  zamanlayici = setInterval(() => {
-    i = Math.min(n - 1, i + 3);
-    g.value = i;
-    goster(i);
-    if (i >= n - 1) dur();
-  }, 40);
-});
-g.addEventListener("input", () => { dur(); goster(+g.value); });
-window.addEventListener("resize", () => goster(+g.value));
-goster(n - 1);
+function cfg(){
+ const s=D.sum.orta;
+ const mxv=Math.max(s.tam.ideal,s.dik.ideal);
+ $('cmp').innerHTML=['tam','dik'].map(k=>{const v=s[k];const rows=[['Temiz olsaydı',v.ideal,'#1f5566'],['KARDELEN',v.kard-v.kard_int,'var(--acc)'],['Eşikli (rakip mantığı)',v.esik-v.esik_int,'#9cb9c4'],['Hiç temizlenmezse',v.pasif,'#3a5d6b']];
+  return `<div><h3>${NAME[k]}</h3>${rows.map(r=>`<div class="mrow" style="grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em"><span>${r[0]}</span><div class="bar" style="height:22px"><i style="left:0;width:${100*r[1]/mxv}%;background:${r[2]}"></i></div><b class="num">${fmt(r[1]/1000,1)}</b></div>`).join('')}</div>`}).join('');
+ $('ct').textContent=`Temizlenmezse dik panel ${fmt(s.dik.pasif/1000,1)}, 54,3° panel ${fmt(s.tam.pasif/1000,1)} kWh verir; KARDELEN ikisini de ${fmt(Math.min(s.dik.kard-s.dik.kard_int,s.tam.kard-s.tam.kard_int)/1000,1)} kWh düzeyine çıkarır`;
+ $('cfg').innerHTML=['tam','dik'].map(k=>{const v=s[k];return `<article class="${k===P?'on':''}"><h3>${NAME[k]}</h3>
+ <div class="row"><span>Temiz panelin üretimi</span><b>${fmt(v.ideal/1000,1)} kWh</b></div>
+ <div class="row"><span>Temizlenmezse kayıp</span><b>${fmt(v.loss/1000,1)} kWh · %${fmt(100*v.loss/v.ideal)}</b></div>
+ <div class="row"><span>KARDELEN net kazanç</span><b style="color:var(--acc)">+${fmt(v.net_k/1000,2)} kWh · kaybın %${fmt(100*v.rec_k)}'i</b></div>
+ <div class="row"><span>Eşikli net kazanç</span><b>${v.net_e>=0?'+':''}${fmt(v.net_e/1000,2)} kWh · %${fmt(100*v.rec_e)}</b></div>
+ <div class="row"><span>Müdahale enerjisi K / E</span><b>${fmt(v.kard_int)} / ${fmt(v.esik_int)} Wh</b></div>
+ <div class="row"><span>Zarar edilen gün K / E</span><b>${v.neg_k} / ${v.neg_e}</b></div>
+ <div class="row"><span>Sistem durduğu saat K / E</span><b>${fmt(v.kard_down)} / ${fmt(v.esik_down)}</b></div></article>`}).join('');
+ $('sens').innerHTML='<thead><tr><th>Düzen</th><th>Hafif</th><th>Orta</th><th>Ağır</th></tr></thead><tbody>'+['tam','dik'].map(k=>
+  `<tr><td>${NAME[k]}</td>${['hafif','orta','agir'].map(t=>`<td>%${fmt(100*D.sum[t][k].rec_k)} <span class="mute">/ %${fmt(100*D.sum[t][k].rec_e)}</span></td>`).join('')}</tr>`).join('')+
+  '</tbody><caption class="small mute" style="caption-side:bottom;text-align:left;padding-top:8px">KARDELEN / eşikli. Hafif: yarı kırağı ve kar tutunması; ağır: 1,5 katı.</caption>';
+ $('years').innerHTML='<thead><tr><th>Yıl</th><th>Panel</th><th>Temizlemesiz</th><th>Eşikli</th><th>KARDELEN</th></tr></thead><tbody>'+Object.entries(D.years).flatMap(([y,ys])=>['tam','dik'].map(k=>{const v=ys[k];
+  return `<tr${+y===YR?' style="color:var(--ink);font-weight:600"':''}><td>${esc(y)}</td><td>${NAME[k]}</td><td>${fmt(v.pasif/1000,1)}</td><td>${fmt((v.esik-v.esik_int)/1000,1)}</td><td style="color:var(--acc)">${fmt((v.kard-v.kard_int)/1000,1)}</td></tr>`})).join('')+'</tbody>';
+ const v=s[P],kwp=v.net_k*50/1000;
+ $('scale').innerHTML=[[`+${fmt(kwp)} kWh`,'1 kWp başına yıllık net kazanç'],[`+${fmt(kwp*100/1000,1)} MWh`,'100 kWp dizi, yıllık'],[`~${fmt(kwp*100/3)} L`,'100 kWp için yılda kaçınılan dizel']]
+  .map(f=>`<div class="fig"><div class="num a">${f[0]}</div><div>${f[1]}</div></div>`).join('');
+}
+
+function update(scroll){figs();wheel();day();months();charts();cfg();if(scroll&&innerWidth<900)$('gun').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+document.querySelectorAll('#ptabs button').forEach(b=>b.addEventListener('click',()=>{P=b.dataset.p;update()}));
+$('prev').addEventListener('click',()=>{DAY=Math.max(0,DAY-1);update()});
+$('next').addEventListener('click',()=>{DAY=Math.min(D.days.length-1,DAY+1);update()});
+$('mon').addEventListener('change',()=>{fillDays(+$('mon').value);pickDay()});
+$('dd').addEventListener('change',pickDay);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'){DAY=Math.max(0,DAY-1);update()}if(e.key==='ArrowRight'){DAY=Math.min(D.days.length-1,DAY+1);update()}});
+const ro=new ResizeObserver(()=>{if(D){wheel();hour();charts()}});ro.observe(document.body);
+
+function load(y){
+ if(CACHE[y]){YR=y;D=CACHE[y];DAY=Math.min(DAY,D.days.length-1);update();return}
+ const l=document.querySelector('#figs .load');if(!l)$('figs').insertAdjacentHTML('afterbegin','<div class="load">Veri yükleniyor…</div>');
+ fetch('data_'+y+'.json').then(async r=>{
+  const rd=r.body.getReader();let got=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;const l=document.querySelector('#figs .load');if(l)l.textContent=`Veri yükleniyor… ${(got/1e6).toFixed(1)} MB`}
+  const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+  CACHE[y]=JSON.parse(txt);YR=y;D=CACHE[y];DAY=Math.min(DAY,D.days.length-1);update();
+ }).catch(e=>{$('figs').textContent='Veri yüklenemedi: '+e.message});
+}
+document.querySelectorAll('#ytabs button').forEach(b=>b.addEventListener('click',()=>load(+b.dataset.y)));
+load(2025);
+}
 </script>
 </body>
 </html>
